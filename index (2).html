@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Stageonderzoek – Prisma College</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --radius: 12px;
+    --white: #ffffff;
+  }
+
+  /* Per-plek thema's */
+  body.intratuin   { --accent: #2d6a4f; --accent-light: #b7e4c7; --accent-bg: #f0faf4; --text: #1a2e1e; --muted: #5a7a62; --border: #c8e6d0; --hover: #1f4f38; }
+  body.papendal    { --accent: #c25c1a; --accent-light: #fde8d8; --accent-bg: #fff8f4; --text: #2a1a0e; --muted: #8a5c3a; --border: #f0c8a8; --hover: #9e4812; }
+  body.mcdonalds   { --accent: #c8970a; --accent-light: #fdf3d0; --accent-bg: #fffdf5; --text: #2a2005; --muted: #8a7020; --border: #f0d878; --hover: #a87a08; }
+  body.ict         { --accent: #2553a0; --accent-light: #dce8fb; --accent-bg: #f4f7fd; --text: #0e1a2e; --muted: #4a6080; --border: #b8cef0; --hover: #1a3e7a; }
+  body.keuze       { --accent: #3a3a4a; --accent-light: #e8e8f0; --accent-bg: #f5f5f8; --text: #1a1a2a; --muted: #6a6a7a; --border: #d0d0e0; --hover: #222230; }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--accent-bg);
+    color: var(--text);
+    min-height: 100vh;
+    padding: 32px 16px 60px;
+    transition: background 0.3s;
+  }
+
+  .card {
+    max-width: 680px;
+    margin: 0 auto;
+    background: var(--white);
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 4px 32px rgba(0,0,0,0.10);
+  }
+
+  .header {
+    background: var(--accent);
+    color: var(--white);
+    padding: 36px 40px 28px;
+    transition: background 0.3s;
+  }
+  .header .label {
+    font-size: 12px; font-weight: 600; letter-spacing: 0.12em;
+    text-transform: uppercase; opacity: 0.75; margin-bottom: 8px;
+  }
+  .header h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 32px; font-weight: 400; line-height: 1.15; margin-bottom: 6px;
+    transition: all 0.2s;
+  }
+  .header .sub { font-size: 14px; opacity: 0.8; }
+
+  /* Keuzescherm */
+  #keuzescherm {
+    padding: 36px 40px 40px;
+  }
+  #keuzescherm p {
+    font-size: 16px; font-weight: 600; margin-bottom: 20px; color: var(--text);
+  }
+  .keuze-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+  .keuze-btn {
+    padding: 18px 16px;
+    border: 2px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--accent-bg);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--text);
+    cursor: pointer;
+    text-align: center;
+    transition: all 0.15s;
+    line-height: 1.3;
+  }
+  .keuze-btn:hover {
+    border-color: var(--accent);
+    background: var(--accent-light);
+    transform: translateY(-2px);
+  }
+  .keuze-btn .emoji { display: block; font-size: 28px; margin-bottom: 8px; }
+
+  /* Naam balk */
+  .name-row {
+    background: var(--accent-light);
+    padding: 18px 40px;
+    display: flex; align-items: center; gap: 12px;
+    border-bottom: 1px solid var(--border);
+    transition: background 0.3s;
+  }
+  .name-row label { font-size: 14px; font-weight: 600; color: var(--accent); white-space: nowrap; }
+  .name-row input {
+    flex: 1; border: none; background: transparent;
+    font-family: 'DM Sans', sans-serif; font-size: 15px; color: var(--text);
+    outline: none; border-bottom: 2px solid var(--accent); padding: 2px 0 4px;
+  }
+  .name-row input::placeholder { color: var(--muted); opacity: 0.7; }
+
+  /* Formulier */
+  .form-body { padding: 32px 40px 36px; }
+
+  .question { margin-bottom: 28px; }
+  .question label { display: block; font-size: 15px; font-weight: 600; color: var(--text); margin-bottom: 8px; line-height: 1.4; }
+  .question .hint { font-size: 13px; color: var(--muted); margin-bottom: 8px; font-style: italic; }
+  .question textarea, .question input[type="text"] {
+    width: 100%; font-family: 'DM Sans', sans-serif; font-size: 15px; color: var(--text);
+    background: var(--accent-bg); border: 1.5px solid var(--border); border-radius: var(--radius);
+    padding: 12px 14px; outline: none; transition: border-color 0.15s, background 0.15s; resize: vertical;
+  }
+  .question textarea:focus, .question input[type="text"]:focus {
+    border-color: var(--accent); background: var(--white);
+  }
+  .question textarea { min-height: 80px; }
+
+  .divider { border: none; border-top: 1.5px solid var(--border); margin: 4px 0 28px; }
+
+  .btn-row { display: flex; gap: 12px; }
+
+  .btn-terug {
+    padding: 16px 20px;
+    background: var(--accent-light);
+    color: var(--accent);
+    font-family: 'DM Sans', sans-serif; font-size: 15px; font-weight: 600;
+    border: none; border-radius: var(--radius); cursor: pointer;
+    transition: background 0.15s;
+    white-space: nowrap;
+  }
+  .btn-terug:hover { background: var(--border); }
+
+  .btn-verstuur {
+    flex: 1;
+    padding: 16px;
+    background: var(--accent);
+    color: var(--white);
+    font-family: 'DM Sans', sans-serif; font-size: 16px; font-weight: 600;
+    border: none; border-radius: var(--radius); cursor: pointer;
+    letter-spacing: 0.02em;
+    transition: background 0.15s, transform 0.1s;
+  }
+  .btn-verstuur:hover { background: var(--hover); transform: translateY(-1px); }
+  .btn-verstuur:active { transform: translateY(0); }
+
+  .footer-note { text-align: center; font-size: 12px; color: var(--muted); margin-top: 14px; }
+
+  .hidden { display: none; }
+</style>
+</head>
+<body class="keuze">
+
+<div class="card">
+  <div class="header">
+    <div class="label">Stageonderzoek · Periode 2</div>
+    <h1 id="header-titel">Kies jouw stageplek</h1>
+    <div class="sub" id="header-sub">Selecteer hieronder waar jij stage gaat lopen.</div>
+  </div>
+
+  <!-- KEUZESCHERM -->
+  <div id="keuzescherm">
+    <p>Waar ga jij stage lopen?</p>
+    <div class="keuze-grid">
+      <button class="keuze-btn" onclick="kies('intratuin')">
+        <span class="emoji">🌿</span>Intratuin
+      </button>
+      <button class="keuze-btn" onclick="kies('papendal')">
+        <span class="emoji">🍽️</span>Papendal – Keuken
+      </button>
+      <button class="keuze-btn" onclick="kies('mcdonalds')">
+        <span class="emoji">🍟</span>McDonald's
+      </button>
+      <button class="keuze-btn" onclick="kies('ict')">
+        <span class="emoji">💻</span>ICT-stageplek
+      </button>
+    </div>
+  </div>
+
+  <!-- NAAM + FORMULIER (hidden tot keuze gemaakt) -->
+  <div id="naam-row" class="name-row hidden">
+    <label for="naam">Mijn naam:</label>
+    <input type="text" id="naam" placeholder="Voornaam Achternaam">
+  </div>
+
+  <div id="formulier" class="form-body hidden">
+
+    <div class="question">
+      <label id="vraag1-label">1. Wat doet een medewerker daar de hele dag?</label>
+      <div class="hint">Noem minimaal 3 dingen.</div>
+      <textarea id="q1" placeholder="Schrijf hier je antwoord..."></textarea>
+    </div>
+
+    <div class="question">
+      <label id="vraag2-label">2. Hoe kom jij er?</label>
+      <div class="hint" id="vraag2-hint">Vervoer (bus, fiets, lopend...) en hoe lang duurt het ongeveer?</div>
+      <textarea id="q2" placeholder="Schrijf hier je antwoord..."></textarea>
+    </div>
+
+    <div class="question">
+      <label>3. Wat moet je aanhebben of meenemen?</label>
+      <textarea id="q3" placeholder="Schrijf hier je antwoord..."></textarea>
+    </div>
+
+    <div class="question">
+      <label>4. Wat ga jij waarschijnlijk zelf doen op stage?</label>
+      <textarea id="q4" placeholder="Schrijf hier je antwoord..."></textarea>
+    </div>
+
+    <div class="question">
+      <label>5. Eén ding waar ik naar uitkijk:</label>
+      <input type="text" id="q5" placeholder="...">
+    </div>
+
+    <div class="question">
+      <label>6. Eén ding dat ik spannend vind:</label>
+      <input type="text" id="q6" placeholder="...">
+    </div>
+
+    <hr class="divider">
+
+    <div class="btn-row">
+      <button class="btn-terug" onclick="terug()">← Andere plek</button>
+      <button class="btn-verstuur" onclick="verstuur()">Verstuur naar de docent</button>
+    </div>
+    <div class="footer-note">Er opent een e-mail — klik daarna zelf op Verzenden.</div>
+  </div>
+</div>
+
+<script>
+  const plekken = {
+    intratuin: {
+      naam: 'Intratuin',
+      thema: 'intratuin',
+      vraag1: 'Wat doet een medewerker bij Intratuin de hele dag?',
+      vraag2: 'Hoe kom jij naar Intratuin?',
+      hint2: 'Vervoer (bus, fiets, lopend...) en hoe lang duurt het ongeveer?'
+    },
+    papendal: {
+      naam: 'Papendal – Keuken',
+      thema: 'papendal',
+      vraag1: 'Wat doet een medewerker in de keuken bij Papendal de hele dag?',
+      vraag2: 'Hoe kom jij naar Papendal?',
+      hint2: 'Vervoer (bus, fiets, lopend...) en hoe lang duurt het ongeveer?'
+    },
+    mcdonalds: {
+      naam: "McDonald's",
+      thema: 'mcdonalds',
+      vraag1: "Wat doet een medewerker bij McDonald's de hele dag?",
+      vraag2: "Hoe kom jij naar McDonald's?",
+      hint2: 'Vervoer (bus, fiets, lopend...) en hoe lang duurt het ongeveer?'
+    },
+    ict: {
+      naam: 'ICT-stageplek',
+      thema: 'ict',
+      vraag1: 'Wat doet iemand op de ICT-stageplek de hele dag?',
+      vraag2: 'Hoe kom jij naar de ICT-stageplek?',
+      hint2: 'De plek is op school — schrijf op hoe je er elke dag naartoe gaat en hoe lang het duurt.'
+    }
+  };
+
+  let huidigePlek = null;
+
+  function kies(sleutel) {
+    const plek = plekken[sleutel];
+    huidigePlek = sleutel;
+
+    // Thema toepassen
+    document.body.className = plek.thema;
+
+    // Header updaten
+    document.getElementById('header-titel').textContent = plek.naam;
+    document.getElementById('header-sub').textContent = 'Vul alles zo goed mogelijk in. Klik daarna op versturen.';
+
+    // Vragen aanpassen
+    document.getElementById('vraag1-label').textContent = '1. ' + plek.vraag1;
+    document.getElementById('vraag2-label').textContent = '2. ' + plek.vraag2;
+    document.getElementById('vraag2-hint').textContent = plek.hint2;
+
+    // Velden leegmaken
+    ['naam','q1','q2','q3','q4','q5','q6'].forEach(id => {
+      const el = document.getElementById(id);
+      el.tagName === 'TEXTAREA' || el.type === 'text' ? el.value = '' : null;
+    });
+
+    // Schermen wisselen
+    document.getElementById('keuzescherm').classList.add('hidden');
+    document.getElementById('naam-row').classList.remove('hidden');
+    document.getElementById('formulier').classList.remove('hidden');
+  }
+
+  function terug() {
+    huidigePlek = null;
+    document.body.className = 'keuze';
+    document.getElementById('header-titel').textContent = 'Kies jouw stageplek';
+    document.getElementById('header-sub').textContent = 'Selecteer hieronder waar jij stage gaat lopen.';
+    document.getElementById('keuzescherm').classList.remove('hidden');
+    document.getElementById('naam-row').classList.add('hidden');
+    document.getElementById('formulier').classList.add('hidden');
+  }
+
+  function verstuur() {
+    if (!huidigePlek) return;
+    const plek = plekken[huidigePlek];
+    const naam = document.getElementById('naam').value.trim() || '(geen naam ingevuld)';
+    const q1 = document.getElementById('q1').value.trim() || '—';
+    const q2 = document.getElementById('q2').value.trim() || '—';
+    const q3 = document.getElementById('q3').value.trim() || '—';
+    const q4 = document.getElementById('q4').value.trim() || '—';
+    const q5 = document.getElementById('q5').value.trim() || '—';
+    const q6 = document.getElementById('q6').value.trim() || '—';
+
+    const onderwerp = encodeURIComponent('Stageonderzoek ' + plek.naam + ' – ' + naam);
+    const body = encodeURIComponent(
+      'Stageonderzoek ' + plek.naam + '\n' +
+      'Naam: ' + naam + '\n\n' +
+      '1. ' + plek.vraag1 + '\n' + q1 + '\n\n' +
+      '2. ' + plek.vraag2 + '\n' + q2 + '\n\n' +
+      '3. Wat moet je aanhebben of meenemen?\n' + q3 + '\n\n' +
+      '4. Wat ga jij zelf doen op stage?\n' + q4 + '\n\n' +
+      '5. Eén ding waar ik naar uitkijk:\n' + q5 + '\n\n' +
+      '6. Eén ding dat ik spannend vind:\n' + q6
+    );
+
+    window.location.href = 'mailto:s.hardy@prismacollege.nl?subject=' + onderwerp + '&body=' + body;
+  }
+</script>
+</body>
+</html>
